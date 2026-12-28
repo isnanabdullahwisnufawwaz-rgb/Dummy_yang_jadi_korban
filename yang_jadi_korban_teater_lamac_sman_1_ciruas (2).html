@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yang Jadi Korban — Teater Lamac SMAN 1 Ciruas</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            orangeBrand: '#ea580c',
+            orangeDark: '#c2410c',
+            goldSoft: '#fef6e7',
+            creamBg: '#faf6f0'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            script: ['"Great Vibes"', 'cursive']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts: Inter & Great Vibes (script font untuk judul) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- QRCode.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    /* Gradient halus kartu hero sesuai palet oranye-putih-emas */
+    .hero-surface {
+      background: linear-gradient(125deg, #fffaf0 0%, #fff4e0 48%, #fcfaf5 100%);
+    }
+    .dark .hero-surface {
+      background: linear-gradient(125deg, #1f1712 0%, #261a12 52%, #171412 100%);
+    }
+    /* Hilangkan spinner default pada input angka */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+    /* Sticky footer yang stabil di browser lama maupun mobile (100dvh) */
+    .sticky-page {
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+    /* Pastikan QR tidak pernah melebar keluar kartu di layar HP kecil */
+    #modalQrContainer canvas,
+    #modalQrContainer img,
+    #lookupQr canvas,
+    #lookupQr img {
+      max-width: 100%;
+      height: auto;
+    }
+    /* Hilangkan sorotan biru bawaan saat tap tombol di HP */
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+  </style>
+</head>
+<body class="sticky-page flex flex-col bg-[#faf6f0] text-stone-900 dark:bg-stone-950 dark:text-stone-100 font-sans antialiased transition-colors duration-200 overflow-x-hidden">
+
+  <!-- ==================== HEADER UTAMA ==================== -->
+  <header class="sticky top-0 z-40 border-b border-stone-200/80 dark:border-stone-800 bg-white/90 dark:bg-stone-950/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl flex-wrap sm:flex-nowrap items-center justify-between gap-x-2 gap-y-2 px-3.5 py-2.5 sm:px-6">
+      <!-- Kiri: Judul Script tanpa kotak logo "Y" -->
+      <button type="button" onclick="navigateTo('booking')" class="order-1 flex-1 sm:flex-initial text-left group focus:outline-none min-w-0">
+        <div class="font-script text-2xl sm:text-3xl leading-none text-stone-900 dark:text-stone-50 group-hover:text-orangeBrand transition-colors truncate">
+          Yang Jadi Korban
+        </div>
+        <div class="mt-0.5 text-[9px] sm:text-[10px] font-bold tracking-[0.14em] uppercase text-orangeBrand/90 dark:text-amber-400 truncate">
+          Kharismancir &middot; Produksi ke-81
+        </div>
+      </button>
+
+      <!-- Kanan: Di HP nav turun ke baris ke-2 agar judul tidak terpotong; di desktop tetap 1 baris -->
+      <div class="contents sm:order-2 sm:flex sm:items-center sm:gap-2 sm:shrink-0">
+        <nav class="order-3 sm:order-1 w-full sm:w-auto grid grid-cols-2 sm:flex items-center rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-900 p-1">
+          <button type="button" id="navBookingBtn" onclick="navigateTo('booking')"
+            class="rounded-lg px-2.5 sm:px-3.5 py-2 sm:py-1.5 text-xs font-semibold text-center transition-all whitespace-nowrap bg-orangeBrand text-white shadow-sm">
+            Pesan Tiket
+          </button>
+          <button type="button" id="navLookupBtn" onclick="navigateTo('lookup')"
+            class="rounded-lg px-2.5 sm:px-3.5 py-2 sm:py-1.5 text-xs font-semibold text-center transition-all whitespace-nowrap text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white">
+            Cek Tiket
+          </button>
+        </nav>
+
+        <div class="order-2 sm:order-2 flex items-center gap-1.5 shrink-0">
+          <!-- Tombol Contact Person WhatsApp langsung di header -->
+          <a id="headerCpLink" href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer"
+            title="Hubungi Panitia via WhatsApp"
+            class="inline-flex h-9 w-9 sm:h-auto sm:w-auto items-center justify-center gap-1.5 rounded-xl border border-emerald-200 dark:border-emerald-900/70 bg-emerald-50 dark:bg-emerald-950/50 sm:px-3 sm:py-2 text-xs font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition whitespace-nowrap">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.42 1.3-1.96 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.62-2.97-1.28-4.91-4.28-5.06-4.48-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/>
+            </svg>
+            <span id="headerCpText" class="hidden sm:inline">Panitia WA</span>
+          </a>
+
+          <!-- Tombol Mode Gelap / Terang -->
+          <button type="button" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Ganti Tema"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-amber-500 hover:border-orangeBrand transition shadow-sm">
+            <span id="themeIcon" class="text-sm">🌙</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== KONTEN UTAMA ==================== -->
+  <main class="flex-1 w-full mx-auto max-w-6xl px-3.5 py-5 sm:px-6 sm:py-8">
+
+    <!-- ==================== VIEW 1: PESAN TIKET ==================== -->
+    <section id="viewBooking" class="space-y-5 sm:space-y-6">
+
+      <!-- Banner Pesanan Terakhir (muncul otomatis jika ada pesanan di perangkat ini) -->
+      <div id="lastOrderBanner" class="hidden rounded-2xl border border-amber-300/80 dark:border-amber-800/70 bg-amber-50/90 dark:bg-amber-950/40 p-3.5 sm:p-4 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">Pesanan Terakhir di Perangkat Ini</p>
+            <p class="mt-0.5 text-sm font-bold text-stone-900 dark:text-stone-100 break-words">
+              Kode: <span id="lastOrderCodeText" class="font-mono">YJK-XXXXXX</span>
+              <span id="lastOrderBadge" class="ml-1.5 inline-block rounded-full px-2 py-0.5 text-[10px] font-bold bg-amber-200/80 text-amber-900 dark:bg-amber-900 dark:text-amber-200">PENDING</span>
+            </p>
+            <p class="mt-0.5 text-xs text-stone-600 dark:text-stone-300">Tidak sengaja menutup popup QRIS? Klik tombol di samping untuk membuka ulang.</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto">
+            <button type="button" onclick="reopenLastOrder()"
+              class="flex-1 sm:flex-initial rounded-xl bg-orangeBrand hover:bg-orangeDark px-3.5 py-2.5 sm:py-2 text-xs font-bold text-white shadow-sm transition text-center">
+              Buka QRIS / Tiket
+            </button>
+            <button type="button" onclick="navigateTo('lookup')"
+              class="flex-1 sm:flex-initial rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-2.5 sm:py-2 text-xs font-semibold hover:border-orangeBrand transition text-center">
+              Cek Semua
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Card -->
+      <div class="hero-surface rounded-3xl border border-[#eddcb9] dark:border-amber-900/50 p-5 sm:p-8 lg:p-10 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6">
+          <div class="max-w-xl">
+            <div class="inline-flex items-center gap-2 rounded-full border border-[#e8d5b0] dark:border-amber-800/70 bg-amber-100/60 dark:bg-amber-950/60 px-3 py-1 text-[10px] font-bold tracking-wider uppercase text-amber-800 dark:text-amber-300">
+              <span class="h-1.5 w-1.5 rounded-full bg-orangeBrand"></span>
+              Penjualan Dibuka
+            </div>
+
+            <p class="mt-4 text-[11px] font-bold tracking-[0.16em] uppercase text-orangeDark dark:text-amber-400">
+              Kharismancir &middot; Produksi ke-81
+            </p>
+
+            <h1 class="mt-1 font-script text-[2.75rem] leading-[1.1] sm:text-6xl lg:text-7xl sm:leading-tight text-stone-900 dark:text-white">
+              Yang Jadi Korban
+            </h1>
+
+            <p class="mt-1 text-[11px] sm:text-xs font-bold tracking-[0.14em] uppercase text-orangeDark dark:text-amber-400">
+              Pagelaran Teater &middot; Teater Lamac SMAN 1 Ciruas
+            </p>
+
+            <p class="mt-3 text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+              Pilih tanggal pertunjukan dan sesi kehadiran Anda. Tanpa nomor kursi &mdash; setiap sesi dibatasi maksimal <strong id="heroCapacityText" class="text-stone-900 dark:text-white">400 penonton</strong>.
+            </p>
+          </div>
+
+          <!-- Kotak Harga di Kanan -->
+          <div class="shrink-0 w-full sm:w-auto self-stretch sm:self-start lg:self-center rounded-2xl border border-[#eddcb9] dark:border-amber-900/60 bg-white/95 dark:bg-stone-900/90 px-6 py-4 text-center shadow-sm sm:min-w-[175px]">
+            <p class="text-[10px] font-bold tracking-[0.14em] uppercase text-stone-500 dark:text-stone-400">Harga Tiket</p>
+            <p id="heroPriceText" class="mt-1 text-2xl sm:text-3xl font-extrabold text-orangeBrand tracking-tight">Rp 10.000</p>
+            <p class="mt-0.5 text-[11px] text-stone-500 dark:text-stone-400">per orang / sesi</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid Utama: Pilihan Tanggal & Sesi (Kiri) + Detail Pesanan (Kanan) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- Kolom Kiri (7 kolom) -->
+        <div class="lg:col-span-7 xl:col-span-8 space-y-5">
+
+          <!-- Kartu 1: Pilih Tanggal Acara -->
+          <div class="rounded-2xl border border-stone-200/90 dark:border-stone-800 bg-white dark:bg-stone-900 p-5 sm:p-6 shadow-sm">
+            <div class="flex items-center gap-2.5 mb-4">
+              <span class="flex h-6 w-6 items-center justify-center rounded-full bg-orangeBrand text-xs font-extrabold text-white shrink-0">1</span>
+              <h2 class="text-sm sm:text-base font-bold text-stone-900 dark:text-stone-100">Pilih Tanggal Acara (3 Hari)</h2>
+            </div>
+            <div id="dateCardsContainer" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <!-- Diisi via JavaScript -->
+            </div>
+          </div>
+
+          <!-- Kartu 2: Pilih Sesi Jam -->
+          <div class="rounded-2xl border border-stone-200/90 dark:border-stone-800 bg-white dark:bg-stone-900 p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-2.5">
+                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-orangeBrand text-xs font-extrabold text-white shrink-0">2</span>
+                <h2 class="text-sm sm:text-base font-bold text-stone-900 dark:text-stone-100">Pilih Sesi Jam</h2>
+              </div>
+              <span id="selectedDateBadge" class="text-xs font-bold text-orangeBrand">Hari 2 &mdash; Sab, 16 Jan 2027</span>
+            </div>
+            <div id="sessionCardsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <!-- Diisi via JavaScript -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan (5 kolom): Kartu 3 Detail Pesanan -->
+        <div class="lg:col-span-5 xl:col-span-4">
+          <div class="lg:sticky lg:top-20 rounded-2xl border border-stone-200/90 dark:border-stone-800 bg-white dark:bg-stone-900 p-5 sm:p-6 shadow-sm">
+            <div class="flex items-center gap-2.5 mb-4">
+              <span class="flex h-6 w-6 items-center justify-center rounded-full bg-orangeBrand text-xs font-extrabold text-white shrink-0">3</span>
+              <h2 class="text-sm sm:text-base font-bold text-stone-900 dark:text-stone-100">Detail Pesanan</h2>
+            </div>
+
+            <!-- Ringkasan Pilihan -->
+            <div class="rounded-xl border border-stone-200/80 dark:border-stone-800 bg-stone-50/90 dark:bg-stone-950/70 p-3.5 space-y-1.5 text-xs mb-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-stone-500 dark:text-stone-400">Tanggal</span>
+                <span id="summaryDateText" class="font-bold text-stone-900 dark:text-stone-100 text-right">Sab, 16 Jan 2027</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-stone-500 dark:text-stone-400">Sesi</span>
+                <span id="summarySessionText" class="font-bold text-stone-900 dark:text-stone-100 text-right">Sesi 1 &mdash; Pagi (09:00 &ndash; 11:00 WIB)</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-stone-500 dark:text-stone-400">Sisa Kuota</span>
+                <span id="summaryQuotaText" class="font-bold text-emerald-600 dark:text-emerald-400">400 penonton</span>
+              </div>
+            </div>
+
+            <!-- Formulir -->
+            <form id="orderForm" onsubmit="handleOrderSubmit(event)" class="space-y-4">
+              <div>
+                <label for="buyerName" class="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1.5">Nama Lengkap</label>
+                <input type="text" id="buyerName" required minlength="2" maxlength="80"
+                  placeholder="Contoh: Budi Santoso"
+                  class="w-full rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 px-3.5 py-2.5 text-base sm:text-sm text-stone-900 dark:text-stone-100 placeholder-stone-400 focus:border-orangeBrand focus:outline-none focus:ring-2 focus:ring-orangeBrand/20 transition" />
+              </div>
+
+              <div>
+                <label for="buyerContact" class="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1.5">No. WhatsApp / Email</label>
+                <input type="text" id="buyerContact" required minlength="5" maxlength="80"
+                  placeholder="0812xxxxxxxx / email@..."
+                  class="w-full rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 px-3.5 py-2.5 text-base sm:text-sm text-stone-900 dark:text-stone-100 placeholder-stone-400 focus:border-orangeBrand focus:outline-none focus:ring-2 focus:ring-orangeBrand/20 transition" />
+              </div>
+
+              <div>
+                <label for="buyerQty" class="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1.5">Jumlah Tiket (maks. 10 / pesanan)</label>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="adjustQty(-1)" aria-label="Kurangi tiket"
+                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 text-lg font-bold hover:border-orangeBrand transition">
+                    &minus;
+                  </button>
+                  <input type="number" id="buyerQty" value="1" min="1" max="10" inputmode="numeric" oninput="onQtyInput()"
+                    class="w-full rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-950 py-2.5 text-center text-base sm:text-sm font-bold focus:border-orangeBrand focus:outline-none focus:ring-2 focus:ring-orangeBrand/20" />
+                  <button type="button" onclick="adjustQty(1)" aria-label="Tambah tiket"
+                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 text-lg font-bold hover:border-orangeBrand transition">
+                    +
+                  </button>
+                </div>
+              </div>
+
+              <div class="border-t border-stone-100 dark:border-stone-800 pt-3 flex items-center justify-between">
+                <span class="text-xs font-semibold text-stone-500 dark:text-stone-400">Total Pembayaran</span>
+                <span id="totalPriceText" class="text-xl font-extrabold text-orangeBrand">Rp 10.000</span>
+              </div>
+
+              <button type="submit" id="submitOrderBtn"
+                class="w-full rounded-xl bg-orangeBrand hover:bg-orangeDark active:scale-[0.99] py-3.5 sm:py-3 text-sm font-bold text-white shadow-sm shadow-orangeBrand/25 transition disabled:opacity-60 disabled:cursor-not-allowed">
+                Pesan &amp; Bayar QRIS
+              </button>
+
+              <!-- Indikator Koneksi Database -->
+              <div class="flex items-center justify-center gap-1.5 text-[11px] text-stone-500 dark:text-stone-400 pt-0.5">
+                <span id="syncDot" class="h-2 w-2 rounded-full bg-amber-400"></span>
+                <span id="syncStatusText">Menyinkronkan ke Google Sheets...</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: CEK TIKET ==================== -->
+    <section id="viewLookup" class="hidden mx-auto max-w-2xl space-y-4 sm:space-y-5">
+      <div class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-stone-900 dark:text-stone-100">Cek Status Pesanan &amp; E-Ticket</h2>
+            <p class="mt-1 text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
+              Masukkan <strong>Kode Pesanan</strong> (contoh: <span class="font-mono font-semibold">YJK-K7M2P9</span>) atau <strong>No. WhatsApp / Email</strong> yang dipakai saat memesan.
+            </p>
+          </div>
+          <button type="button" id="lookupRefreshBtn" onclick="refreshLookupStatus()"
+            class="w-full sm:w-auto shrink-0 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 px-3.5 py-2.5 sm:py-2 text-xs font-semibold hover:border-orangeBrand transition disabled:opacity-60">
+            &#8635; Refresh Status
+          </button>
+        </div>
+
+        <form onsubmit="handleLookup(event)" class="mt-4 flex flex-col gap-2 sm:flex-row">
+          <input type="text" id="lookupCode" required
+            placeholder="Contoh: YJK-K7M2P9 atau 0812xxxxxxxx"
+            class="flex-1 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 px-4 py-2.5 text-base sm:text-sm placeholder-stone-400 focus:border-orangeBrand focus:outline-none focus:ring-2 focus:ring-orangeBrand/20" />
+          <button type="submit"
+            class="rounded-xl bg-orangeBrand hover:bg-orangeDark px-5 py-3 sm:py-2.5 text-sm font-bold text-white shadow-sm transition shrink-0">
+            Cari Tiket
+          </button>
+        </form>
+      </div>
+
+      <!-- Riwayat Pesanan di Perangkat Ini -->
+      <div id="myRecentOrdersWrap" class="hidden rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">Riwayat Pesanan di Perangkat Ini</h3>
+          <span class="text-[11px] text-stone-400">Ketuk untuk membuka</span>
+        </div>
+        <div id="myRecentOrdersList" class="space-y-2"></div>
+      </div>
+
+      <!-- Hasil Pencarian -->
+      <div id="lookupResult" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: PORTAL ADMIN (#admin) ==================== -->
+    <section id="viewAdmin" class="hidden space-y-6">
+
+      <!-- Layar Login Admin -->
+      <div id="adminLoginCard" class="mx-auto max-w-md rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-5 sm:p-8 shadow-sm">
+        <div class="text-center">
+          <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-orangeBrand/10 text-orangeBrand text-xl">
+            🔒
+          </div>
+          <h2 class="text-xl font-bold">Portal Admin Terkunci</h2>
+          <p class="mt-1 text-xs text-stone-500 dark:text-stone-400">Masukkan password panitia untuk mengelola pesanan, verifikasi tiket, dan pengaturan.</p>
+        </div>
+
+        <form onsubmit="handleAdminLogin(event)" class="mt-6 space-y-4">
+          <div>
+            <label for="adminPasswordInput" class="block text-xs font-semibold mb-1.5">Password Admin</label>
+            <div class="relative">
+              <input type="password" id="adminPasswordInput" required placeholder="Masukkan password..."
+                class="w-full rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 px-3.5 py-2.5 pr-12 text-base sm:text-sm focus:border-orangeBrand focus:outline-none focus:ring-2 focus:ring-orangeBrand/20" />
+              <button type="button" onclick="toggleAdminPwVisibility()" aria-label="Lihat password"
+                class="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-2 text-xs text-stone-500 hover:text-stone-800 dark:hover:text-stone-200">
+                <span id="adminPwEye">👁</span>
+              </button>
+            </div>
+            <p id="adminLoginError" class="hidden mt-1.5 text-xs font-semibold text-red-600 dark:text-red-400">Password salah. Silakan coba lagi.</p>
+          </div>
+          <button type="submit"
+            class="w-full rounded-xl bg-orangeBrand hover:bg-orangeDark py-2.5 text-sm font-bold text-white shadow-sm transition">
+            Masuk Portal Admin
+          </button>
+          <button type="button" onclick="navigateTo('booking')"
+            class="w-full rounded-xl border border-stone-200 dark:border-stone-700 py-2 text-xs font-semibold text-stone-600 dark:text-stone-300 hover:border-orangeBrand transition">
+            &larr; Kembali ke Halaman Tiket
+          </button>
+        </form>
+      </div>
+
+      <!-- Konten Dashboard Admin (muncul setelah login) -->
+      <div id="adminDashboard" class="hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-5 shadow-sm">
+          <div>
+            <h2 class="text-lg font-extrabold">Portal Admin &mdash; Yang Jadi Korban</h2>
+            <p class="text-xs text-stone-500 dark:text-stone-400">Kelola verifikasi pembayaran QRIS, kuota sesi, dan sinkronisasi Google Sheets.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="syncFromSheet(true)"
+              class="rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 px-3.5 py-2 text-xs font-semibold hover:border-orangeBrand transition">
+              &#8635; Sinkron Sheets
+            </button>
+            <button type="button" onclick="exportOrdersCsv()"
+              class="rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 px-3.5 py-2 text-xs font-semibold hover:border-orangeBrand transition">
+              Export CSV
+            </button>
+            <button type="button" onclick="logoutAdmin()"
+              class="rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/40 px-3.5 py-2 text-xs font-semibold text-red-700 dark:text-red-300 hover:bg-red-100 transition">
+              🔒 Kunci Admin
+            </button>
+          </div>
+        </div>
+
+        <!-- Ringkasan Statistik -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 shadow-sm">
+            <p class="text-[11px] font-semibold text-stone-500 dark:text-stone-400">Total Pesanan</p>
+            <p id="statTotalOrders" class="mt-1 text-2xl font-extrabold">0</p>
+          </div>
+          <div class="rounded-2xl border border-amber-200 dark:border-amber-900/50 bg-amber-50/70 dark:bg-amber-950/30 p-4 shadow-sm">
+            <p class="text-[11px] font-semibold text-amber-700 dark:text-amber-300">Menunggu Konfirmasi</p>
+            <p id="statPendingOrders" class="mt-1 text-2xl font-extrabold text-amber-700 dark:text-amber-300">0</p>
+          </div>
+          <div class="rounded-2xl border border-emerald-200 dark:border-emerald-900/50 bg-emerald-50/70 dark:bg-emerald-950/30 p-4 shadow-sm">
+            <p class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">Tiket Lunas (Qty)</p>
+            <p id="statConfirmedTickets" class="mt-1 text-2xl font-extrabold text-emerald-700 dark:text-emerald-300">0</p>
+          </div>
+          <div class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 shadow-sm">
+            <p class="text-[11px] font-semibold text-stone-500 dark:text-stone-400">Pendapatan Lunas</p>
+            <p id="statRevenue" class="mt-1 text-xl sm:text-2xl font-extrabold text-orangeBrand">Rp 0</p>
+          </div>
+        </div>
+
+        <!-- Verifikasi E-Ticket Pintu Masuk -->
+        <div class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-5 shadow-sm">
+          <h3 class="text-sm font-bold mb-3">Verifikasi E-Ticket (Check-in)</h3>
+          <form onsubmit="handleAdminVerify(event)" class="flex flex-col sm:flex-row gap-2">
+            <input type="text" id="adminVerifyInput" required placeholder="Scan / ketik kode pesanan (contoh: YJK-K7M2P9)"
+              class="flex-1 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 px-3.5 py-2.5 sm:py-2 text-base sm:text-sm font-mono uppercase focus:border-orangeBrand focus:outline-none" />
+            <button type="submit" class="rounded-xl bg-emerald-600 hover:bg-emerald-700 px-5 py-2.5 sm:py-2 text-xs font-bold text-white transition">
+              Cek Validitas
+            </button>
+          </form>
+          <div id="adminVerifyResult" class="mt-3"></div>
+        </div>
+
+        <!-- Daftar Pesanan -->
+        <div class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="text-sm font-bold">Daftar Semua Pesanan</h3>
+            <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+              <input type="text" id="adminSearchInput" oninput="renderAdminOrders()"
+                placeholder="Cari kode / nama / WA..."
+                class="flex-1 sm:w-48 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 px-3 py-2 sm:py-1.5 text-base sm:text-xs focus:border-orangeBrand focus:outline-none" />
+              <select id="adminStatusFilter" onchange="renderAdminOrders()"
+                class="rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 px-3 py-2 sm:py-1.5 text-xs font-semibold focus:border-orangeBrand focus:outline-none">
+                <option value="ALL">Semua Status</option>
+                <option value="PENDING">Pending</option>
+                <option value="CONFIRMED">Confirmed</option>
+                <option value="CANCELLED">Dibatalkan</option>
+              </select>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-stone-400 sm:hidden">&larr; Geser tabel ke samping untuk melihat semua kolom &amp; tombol aksi &rarr;</p>
+
+          <div class="overflow-x-auto -mx-5 px-5 sm:mx-0 sm:px-0">
+            <table class="w-full min-w-[740px] text-left text-xs">
+              <thead>
+                <tr class="border-b border-stone-200 dark:border-stone-800 text-[11px] uppercase tracking-wider text-stone-500">
+                  <th class="py-2.5 pr-3">Kode</th>
+                  <th class="py-2.5 pr-3">Pembeli</th>
+                  <th class="py-2.5 pr-3">Jadwal</th>
+                  <th class="py-2.5 pr-3">Qty / Total</th>
+                  <th class="py-2.5 pr-3">Status</th>
+                  <th class="py-2.5 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="adminOrdersTableBody" class="divide-y divide-stone-100 dark:divide-stone-800">
+                <!-- Diisi via JavaScript -->
+              </tbody>
+            </table>
+          </div>
+          <p id="adminEmptyText" class="hidden py-6 text-center text-xs text-stone-500">Belum ada pesanan yang cocok.</p>
+        </div>
+
+        <!-- Ringkasan Kuota per Sesi -->
+        <div class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-5 shadow-sm">
+          <h3 class="text-sm font-bold mb-3">Monitoring Kuota per Tanggal &amp; Sesi</h3>
+          <div id="adminQuotaGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+        </div>
+
+        <!-- Pengaturan Aplikasi -->
+        <div class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-5 sm:p-6 shadow-sm">
+          <h3 class="text-sm font-bold mb-1">Pengaturan Sistem &amp; Google Sheets</h3>
+          <p class="text-xs text-stone-500 dark:text-stone-400 mb-4">Pengaturan tersimpan di browser ini. Untuk perubahan global di semua perangkat, ubah nilai default di bagian atas skrip <code>index.html</code>.</p>
+
+          <form onsubmit="saveAdminSettings(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold mb-1">URL Web App Google Apps Script</label>
+              <input type="url" id="cfgSheetUrl" placeholder="https://script.google.com/macros/s/.../exec"
+                class="w-full rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 px-3.5 py-2.5 sm:py-2 text-base sm:text-xs font-mono focus:border-orangeBrand focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Harga Tiket (Rp)</label>
+              <input type="number" id="cfgPrice" min="1000" step="500" required
+                class="w-full rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 px-3.5 py-2.5 sm:py-2 text-base sm:text-xs focus:border-orangeBrand focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Batas Kuota per Sesi</label>
+              <input type="number" id="cfgCapacity" min="10" max="5000" required
+                class="w-full rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 px-3.5 py-2.5 sm:py-2 text-base sm:text-xs focus:border-orangeBrand focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Nama Contact Person (Header &amp; WA)</label>
+              <input type="text" id="cfgCpName" required placeholder="Panitia WA"
+                class="w-full rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 px-3.5 py-2.5 sm:py-2 text-base sm:text-xs focus:border-orangeBrand focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Nomor WhatsApp Contact Person</label>
+              <input type="text" id="cfgCpPhone" required placeholder="081234567890"
+                class="w-full rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 px-3.5 py-2.5 sm:py-2 text-base sm:text-xs focus:border-orangeBrand focus:outline-none" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold mb-1">String QRIS Statis Merchant (EMVCo)</label>
+              <textarea id="cfgQrisStatic" rows="2" placeholder="00020101021126..."
+                class="w-full rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 px-3.5 py-2.5 sm:py-2 text-base sm:text-xs font-mono focus:border-orangeBrand focus:outline-none"></textarea>
+              <p class="mt-1 text-[11px] text-amber-600 dark:text-amber-400">Ganti dengan string hasil decode QRIS statis resmi milik panitia agar pembayaran benar-benar masuk ke rekening panitia.</p>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold mb-1">Ganti Password Admin (opsional)</label>
+              <input type="password" id="cfgAdminPw" placeholder="Kosongkan jika tidak ingin mengubah password"
+                class="w-full rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 px-3.5 py-2.5 sm:py-2 text-base sm:text-xs focus:border-orangeBrand focus:outline-none" />
+            </div>
+            <div class="sm:col-span-2 flex flex-wrap items-center gap-2 pt-1">
+              <button type="submit" class="rounded-xl bg-orangeBrand hover:bg-orangeDark px-5 py-2.5 text-xs font-bold text-white shadow-sm transition">
+                Simpan Pengaturan
+              </button>
+              <button type="button" onclick="resetDefaultSettings()"
+                class="rounded-xl border border-stone-200 dark:border-stone-700 px-4 py-2.5 text-xs font-semibold hover:border-orangeBrand transition">
+                Reset ke Default
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="mt-8 sm:mt-12 border-t border-stone-200/80 dark:border-stone-800 bg-white/60 dark:bg-stone-950/60 pb-[env(safe-area-inset-bottom)]">
+    <div class="mx-auto flex max-w-6xl flex-col sm:flex-row items-center justify-between gap-2.5 px-4 py-5 sm:px-6 text-xs text-stone-500 dark:text-stone-400 text-center sm:text-left">
+      <p>&copy; 2027 Teater Lamac SMAN 1 Ciruas &middot; Kharismancir Produksi ke-81</p>
+      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+        <a id="footerCpLink" href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer"
+          class="py-1 font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">
+          Hubungi Panitia (WhatsApp)
+        </a>
+        <button type="button" onclick="navigateTo('admin')" class="py-1 text-stone-400 hover:text-orangeBrand transition">
+          Portal Admin
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL QRIS PEMBAYARAN ==================== -->
+  <div id="qrisModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 sm:p-4 backdrop-blur-sm">
+    <div class="relative w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-3xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-2xl">
+      <button type="button" onclick="closeQrisModal()" aria-label="Tutup modal"
+        class="absolute right-3.5 top-3.5 flex h-9 w-9 items-center justify-center rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-stone-700 transition">
+        &times;
+      </button>
+
+      <div class="text-center pr-6 sm:pr-0">
+        <span id="modalStatusBadge" class="inline-block rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 px-3 py-1 text-[10px] font-bold uppercase tracking-wider">
+          Menunggu Pembayaran QRIS
+        </span>
+        <h3 id="modalTitleText" class="mt-2 text-lg font-extrabold">Scan QRIS untuk Membayar</h3>
+      </div>
+
+      <!-- Kode Pesanan + Copy -->
+      <div class="mt-4 flex items-center justify-between rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-950 px-3.5 py-2.5">
+        <div>
+          <p class="text-[10px] font-semibold uppercase tracking-wider text-stone-500">Kode Pesanan</p>
+          <p id="modalOrderCode" class="font-mono text-base font-extrabold text-stone-900 dark:text-white">YJK-XXXXXX</p>
+        </div>
+        <button type="button" onclick="copyText(currentModalCode, 'Kode pesanan disalin!')"
+          class="rounded-lg border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-1.5 text-xs font-semibold hover:border-orangeBrand transition">
+          Salin
+        </button>
+      </div>
+
+      <!-- Total & Countdown -->
+      <div class="mt-3 grid grid-cols-2 gap-2.5 text-center">
+        <div class="rounded-xl bg-orange-50 dark:bg-orange-950/30 border border-orange-200/70 dark:border-orange-900/50 p-2.5">
+          <p class="text-[10px] font-semibold text-orangeDark dark:text-amber-300 uppercase">Total Nominal</p>
+          <p id="modalTotalAmount" class="text-base font-extrabold text-orangeBrand">Rp 10.000</p>
+        </div>
+        <div class="rounded-xl bg-stone-50 dark:bg-stone-950 border border-stone-200 dark:border-stone-800 p-2.5">
+          <p class="text-[10px] font-semibold text-stone-500 uppercase">Batas Waktu</p>
+          <p id="modalCountdown" class="font-mono text-base font-extrabold text-stone-900 dark:text-stone-100">15:00</p>
+        </div>
+      </div>
+
+      <!-- Container QR -->
+      <div class="mt-4 flex flex-col items-center">
+        <div id="modalQrContainer" class="inline-flex max-w-full min-h-[196px] min-w-[196px] sm:min-h-[208px] sm:min-w-[208px] items-center justify-center rounded-2xl border border-stone-200 bg-white p-3 shadow-sm"></div>
+        <p id="modalQrHint" class="mt-2.5 text-center text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
+          Scan menggunakan m-Banking atau e-Wallet (Dana, GoPay, OVO, ShopeePay). Simpan kode pesanan Anda untuk mengecek E-Ticket.
+        </p>
+      </div>
+
+      <!-- Tombol Aksi Modal -->
+      <div class="mt-5 space-y-2">
+        <a id="modalWaConfirmBtn" href="#" target="_blank" rel="noopener noreferrer"
+          class="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 py-3 sm:py-2.5 text-xs font-bold text-white shadow-sm transition">
+          Konfirmasi Bukti Bayar via WhatsApp
+        </a>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="openCurrentModalInLookup()"
+            class="rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 py-3 sm:py-2.5 text-xs font-semibold hover:border-orangeBrand transition">
+            Cek Status Tiket
+          </button>
+          <button type="button" onclick="closeQrisModal()"
+            class="rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 py-3 sm:py-2.5 text-xs font-semibold hover:bg-stone-100 dark:hover:bg-stone-800 transition">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL KONFIRMASI (PENGGANTI confirm()) ==================== -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-5 shadow-2xl space-y-4">
+      <h3 id="confirmModalTitle" class="text-base font-bold">Konfirmasi Tindakan</h3>
+      <p id="confirmModalMessage" class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed"></p>
+      <div class="flex items-center justify-end gap-2">
+        <button type="button" onclick="closeConfirmModal(false)"
+          class="rounded-xl border border-stone-200 dark:border-stone-700 px-4 py-2.5 sm:py-2 text-xs font-semibold hover:bg-stone-100 dark:hover:bg-stone-800 transition">
+          Batal
+        </button>
+        <button type="button" id="confirmModalOkBtn" onclick="closeConfirmModal(true)"
+          class="rounded-xl bg-red-600 hover:bg-red-700 px-4 py-2.5 sm:py-2 text-xs font-bold text-white transition">
+          Ya, Lanjutkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastContainer" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] flex flex-col items-center gap-2 pointer-events-none w-[92%] max-w-sm"></div>
+
+  <!-- ==================== LOGIKA JAVASCRIPT ==================== -->
+  <script>
+    // ================================================================
+    // KONFIGURASI DEFAULT (Ubah di sini untuk default semua perangkat)
+    // ================================================================
+    const DEFAULT_SHEET_URL = 'https://script.google.com/macros/s/AKfycbwcMQpqsQh_YYEUIB8EN6631wLXjEpuGa8XbIu7ihL1n_97wwfaFbLqFkM6zG3qHVn6eg/exec';
+    const DEFAULT_PRICE = 10000;
+    const DEFAULT_CAPACITY = 400;
+    const DEFAULT_ADMIN_PASSWORD = 'lamac81';
+    const DEFAULT_CP_NAME = 'Panitia WA';
+    const DEFAULT_CP_PHONE = '081234567890';
+    // String QRIS statis contoh yang valid secara struktur EMVCo (ganti via Pengaturan Admin dengan QRIS resmi panitia)
+    const DEFAULT_QRIS_STATIC = '00020101021126660014ID.CO.QRIS.WWW01189360091400000000000215ID10200000000010303UMI5204829953033605802ID5919Teater Lamac SMAN1C6006SERANG61054218262070703A016304';
+
+    const STORAGE_ORDERS_KEY = 'yjk_orders_cache_v1';
+    const STORAGE_SETTINGS_KEY = 'yjk_settings_v1';
+    const STORAGE_MY_CODES_KEY = 'yjk_my_order_codes_v1';
+    const STORAGE_THEME_KEY = 'yjk_theme_v1';
+    const SESSION_ADMIN_KEY = 'yjk_admin_auth_v1';
+
+    const EVENT_DATES = [
+      { id: 'D1', dayTag: 'HARI 1', label: 'Jum, 15 Jan 2027' },
+      { id: 'D2', dayTag: 'HARI 2', label: 'Sab, 16 Jan 2027' },
+      { id: 'D3', dayTag: 'HARI 3', label: 'Min, 17 Jan 2027' }
+    ];
+
+    const EVENT_SESSIONS = [
+      { id: 'S1', name: 'Sesi 1 — Pagi', time: '09:00 – 11:00 WIB' },
+      { id: 'S2', name: 'Sesi 2 — Siang', time: '13:00 – 15:00 WIB' }
+    ];
+
+    // ================================================================
+    // STATE APLIKASI
+    // ================================================================
+    let selectedDateId = 'D2'; // Default sesuai tampilan screenshot (Hari 2)
+    let selectedSessionId = 'S1';
+    let orders = [];
+    let currentModalCode = '';
+    let currentLookupCode = '';
+    let countdownInterval = null;
+    let confirmCallback = null;
+    let isSheetConnected = false;
+    // Flag pengunci untuk mencegah pengiriman pesanan ganda (double-click / tap berulang)
+    let isSubmittingOrder = false;
+
+    // ================================================================
+    // UTILITAS AMAN (Storage, Escape HTML, Format Rupiah, Clipboard)
+    // ================================================================
+    function safeGetStorage(store, key, fallback = null) {
+      try {
+        const val = store.getItem(key);
+        return val === null ? fallback : val;
+      } catch (err) {
+        return fallback;
+      }
+    }
+
+    function safeSetStorage(store, key, val) {
+      try {
+        store.setItem(key, val);
+      } catch (err) {
+        console.warn('Storage write skipped:', err);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str).replace(/[&<>"']/g, ch => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[ch]));
+    }
+
+    function formatRupiah(num) {
+      return 'Rp ' + (Number(num) || 0).toLocaleString('id-ID');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const el = document.createElement('div');
+      const colorMap = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-red-600 text-white',
+        warning: 'bg-amber-600 text-white',
+        info: 'bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900'
+      };
+      el.className = `pointer-events-auto rounded-xl px-4 py-2.5 text-xs font-semibold shadow-lg transition-all duration-300 text-center ${colorMap[type] || colorMap.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    function copyText(text, successMsg = 'Disalin!') {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = String(text || '');
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) {
+          showToast(successMsg, 'success');
+        } else {
+          showToast('Gagal menyalin otomatis. Silakan salin manual.', 'warning');
+        }
+      } catch (err) {
+        showToast('Gagal menyalin otomatis.', 'warning');
+      }
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById('confirmModalTitle').textContent = title;
+      document.getElementById('confirmModalMessage').textContent = message;
+      confirmCallback = onConfirm;
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal(confirmed) {
+      document.getElementById('confirmModal').classList.add('hidden');
+      const cb = confirmCallback;
+      confirmCallback = null;
+      if (confirmed && typeof cb === 'function') cb();
+    }
+
+    // ================================================================
+    // PENGATURAN & KONTAK WHATSAPP
+    // ================================================================
+    function getSettings() {
+      const defaults = {
+        sheetUrl: DEFAULT_SHEET_URL,
+        price: DEFAULT_PRICE,
+        capacity: DEFAULT_CAPACITY,
+        cpName: DEFAULT_CP_NAME,
+        cpPhone: DEFAULT_CP_PHONE,
+        qrisStatic: DEFAULT_QRIS_STATIC,
+        adminPassword: DEFAULT_ADMIN_PASSWORD
+      };
+      try {
+        const saved = JSON.parse(safeGetStorage(localStorage, STORAGE_SETTINGS_KEY, '{}') || '{}');
+        return {
+          sheetUrl: String(saved.sheetUrl || defaults.sheetUrl).trim(),
+          price: Math.max(1000, Number(saved.price) || defaults.price),
+          capacity: Math.max(10, Number(saved.capacity) || defaults.capacity),
+          cpName: String(saved.cpName || defaults.cpName).trim(),
+          cpPhone: String(saved.cpPhone || defaults.cpPhone).trim(),
+          qrisStatic: String(saved.qrisStatic || defaults.qrisStatic).trim(),
+          adminPassword: String(saved.adminPassword || defaults.adminPassword)
+        };
+      } catch (err) {
+        return defaults;
+      }
+    }
+
+    function normalizeWaNumber(rawPhone) {
+      let digits = String(rawPhone || '').replace(/\D/g, '');
+      if (digits.startsWith('0')) {
+        digits = '62' + digits.slice(1);
+      } else if (digits.startsWith('8')) {
+        digits = '62' + digits;
+      }
+      return digits || '6281234567890';
+    }
+
+    function buildWaUrl(message) {
+      const s = getSettings();
+      const phone = normalizeWaNumber(s.cpPhone);
+      return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+    }
+
+    function applyContactPersonUI() {
+      const s = getSettings();
+      const waHref = buildWaUrl('Halo Panitia Teater Lamac, saya ingin bertanya mengenai tiket "Yang Jadi Korban".');
+      const headerLink = document.getElementById('headerCpLink');
+      const headerText = document.getElementById('headerCpText');
+      const footerLink = document.getElementById('footerCpLink');
+
+      if (headerLink) headerLink.href = waHref;
+      if (headerText) headerText.textContent = s.cpName || 'Panitia WA';
+      if (footerLink) {
+        footerLink.href = waHref;
+        footerLink.textContent = `Hubungi ${s.cpName || 'Panitia'} (WhatsApp)`;
+      }
+    }
+
+    // ================================================================
+    // QRIS DINAMIS (EMVCo TLV + CRC16-CCITT) & SAFE QR RENDER
+    // ================================================================
+    function crc16Ccitt(str) {
+      let crc = 0xFFFF;
+      for (let i = 0; i < str.length; i++) {
+        crc ^= str.charCodeAt(i) << 8;
+        for (let j = 0; j < 8; j++) {
+          if ((crc & 0x8000) !== 0) {
+            crc = ((crc << 1) ^ 0x1021) & 0xFFFF;
+          } else {
+            crc = (crc << 1) & 0xFFFF;
+          }
+        }
+      }
+      return crc.toString(16).toUpperCase().padStart(4, '0');
+    }
+
+    function generateDynamicQris(staticPayload, amount) {
+      const raw = String(staticPayload || DEFAULT_QRIS_STATIC).trim();
+      const nominalStr = String(Math.max(1, Math.round(Number(amount) || 0)));
+
+      try {
+        // Hapus tag 63 lama jika ada
+        const cleanRaw = raw.replace(/6304[0-9A-Fa-f]{0,4}$/, '');
+        const tags = [];
+        let i = 0;
+        while (i + 4 <= cleanRaw.length) {
+          const tag = cleanRaw.slice(i, i + 2);
+          const len = parseInt(cleanRaw.slice(i + 2, i + 4), 10);
+          if (isNaN(len) || len < 0 || i + 4 + len > cleanRaw.length) break;
+          const val = cleanRaw.slice(i + 4, i + 4 + len);
+          tags.push({ tag, val });
+          i += 4 + len;
+        }
+
+        if (tags.length >= 4 && tags[0].tag === '00') {
+          const updated = [];
+          let added54 = false;
+          for (const t of tags) {
+            if (t.tag === '01') {
+              updated.push({ tag: '01', val: '12' }); // Dynamic QRIS
+            } else if (t.tag === '54') {
+              updated.push({ tag: '54', val: nominalStr });
+              added54 = true;
+            } else if (t.tag === '63') {
+              continue;
+            } else {
+              if (!added54 && parseInt(t.tag, 10) > 54) {
+                updated.push({ tag: '54', val: nominalStr });
+                added54 = true;
+              }
+              updated.push(t);
+            }
+          }
+          if (!added54) {
+            updated.push({ tag: '54', val: nominalStr });
+          }
+
+          const body = updated
+            .map(t => t.tag + String(t.val.length).padStart(2, '0') + t.val)
+            .join('');
+          const toSign = body + '6304';
+          return toSign + crc16Ccitt(toSign);
+        }
+      } catch (err) {
+        console.warn('EMVCo TLV parse fallback:', err);
+      }
+
+      // Fallback aman apabila input admin bukan TLV standar
+      const stripped = raw.replace(/6304[0-9A-Fa-f]{0,4}$/, '');
+      const fallback = `${stripped}54${String(nominalStr.length).padStart(2, '0')}${nominalStr}6304`;
+      return fallback + crc16Ccitt(fallback);
+    }
+
+    function drawSafeQr(container, text, size = 192) {
+      if (!container) return;
+      container.innerHTML = '';
+      const payload = String(text || '').trim();
+      if (!payload) {
+        container.innerHTML = '<div class="p-4 text-xs text-stone-400">QR tidak tersedia</div>';
+        return;
+      }
+      try {
+        if (typeof QRCode === 'undefined') {
+          throw new Error('Library QRCode belum termuat.');
+        }
+        // CorrectLevel.L wajib agar payload QRIS dinamis (~200 char) tidak memicu code length overflow
+        new QRCode(container, {
+          text: payload,
+          width: size,
+          height: size,
+          colorDark: '#1c1917',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.L
+        });
+      } catch (err) {
+        console.error('QR render error:', err);
+        container.innerHTML = `<div class="p-4 text-center text-xs text-red-600 max-w-[200px]">QR gagal dirender. Gunakan kode pesanan manual:<br><strong class="font-mono mt-1 block">${escapeHtml(payload.slice(0, 24))}</strong></div>`;
+      }
+    }
+
+    // ================================================================
+    // PENYIMPANAN LOKAL & SINKRONISASI GOOGLE SHEETS
+    // ================================================================
+    function loadLocalOrders() {
+      try {
+        const raw = safeGetStorage(localStorage, STORAGE_ORDERS_KEY, '[]');
+        const parsed = JSON.parse(raw || '[]');
+        orders = Array.isArray(parsed) ? parsed.map(normalizeOrder) : [];
+      } catch (err) {
+        orders = [];
+      }
+    }
+
+    function saveLocalOrders() {
+      safeSetStorage(localStorage, STORAGE_ORDERS_KEY, JSON.stringify(orders));
+    }
+
+    function normalizeOrder(o) {
+      return {
+        code: String(o.code || '').trim().toUpperCase(),
+        name: String(o.name || '').trim(),
+        contact: String(o.contact || '').trim(),
+        dateId: String(o.dateId || 'D2').trim(),
+        sessionId: String(o.sessionId || 'S1').trim(),
+        qty: Math.max(1, Number(o.qty) || 1),
+        total: Number(o.total) || 0,
+        status: String(o.status || 'PENDING').trim().toUpperCase(),
+        createdAt: Number(o.createdAt) || Date.now(),
+        expiresAt: Number(o.expiresAt) || (Date.now() + 15 * 60 * 1000),
+        qrisPayload: String(o.qrisPayload || '')
+      };
+    }
+
+    function getMyOrderCodes() {
+      try {
+        const parsed = JSON.parse(safeGetStorage(localStorage, STORAGE_MY_CODES_KEY, '[]') || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function saveMyOrderCode(code) {
+      const upper = String(code || '').trim().toUpperCase();
+      if (!upper) return;
+      const list = getMyOrderCodes().filter(c => c !== upper);
+      list.unshift(upper);
+      safeSetStorage(localStorage, STORAGE_MY_CODES_KEY, JSON.stringify(list.slice(0, 20)));
+    }
+
+    function setSyncIndicator(connected, text) {
+      isSheetConnected = connected;
+      const dot = document.getElementById('syncDot');
+      const label = document.getElementById('syncStatusText');
+      if (dot) {
+        dot.className = 'h-2 w-2 rounded-full ' + (connected ? 'bg-emerald-500' : 'bg-amber-400');
+      }
+      if (label) {
+        label.textContent = text;
+      }
+    }
+
+    async function syncFromSheet(showFeedback = false) {
+      const { sheetUrl } = getSettings();
+      if (!sheetUrl) {
+        setSyncIndicator(false, 'Mode Lokal (URL Sheets belum diatur)');
+        return false;
+      }
+      try {
+        const sep = sheetUrl.includes('?') ? '&' : '?';
+        const res = await fetch(`${sheetUrl}${sep}_t=${Date.now()}`, {
+          method: 'GET',
+          cache: 'no-store'
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.orders)) {
+          orders = data.orders.map(normalizeOrder);
+          saveLocalOrders();
+          setSyncIndicator(true, 'Terhubung ke Google Sheets');
+          renderAll();
+          if (showFeedback) showToast('Data berhasil disinkronkan dari Google Sheets.', 'success');
+          return true;
+        }
+        throw new Error(data?.error || 'Format respons tidak valid');
+      } catch (err) {
+        console.warn('Sync GET error:', err);
+        setSyncIndicator(false, 'Offline / menampilkan cache lokal');
+        if (showFeedback) showToast('Gagal terhubung ke Google Sheets. Cek deployment Web App.', 'warning');
+        return false;
+      }
+    }
+
+    async function postToSheet(payload) {
+      const { sheetUrl } = getSettings();
+      if (!sheetUrl) return { ok: false, localOnly: true };
+      try {
+        // Gunakan text/plain agar Google Apps Script tidak menolak preflight OPTIONS CORS
+        const res = await fetch(sheetUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const text = await res.text();
+        try {
+          return JSON.parse(text);
+        } catch (parseErr) {
+          return { ok: res.ok };
+        }
+      } catch (err) {
+        console.error('Sync POST error:', err);
+        return { ok: false, error: err.message };
+      }
+    }
+
+    // ================================================================
+    // KUOTA & KODE PESANAN
+    // ================================================================
+    function generateOrderCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      const existing = new Set(orders.map(o => o.code));
+      for (let attempt = 0; attempt < 25; attempt++) {
+        let suffix = '';
+        for (let i = 0; i < 6; i++) {
+          suffix += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        const code = 'YJK-' + suffix;
+        if (!existing.has(code)) return code;
+      }
+      return 'YJK-' + Date.now().toString(36).slice(-6).toUpperCase();
+    }
+
+    function getOccupiedSeats(dateId, sessionId) {
+      return orders.reduce((sum, o) => {
+        if (o.dateId === dateId && o.sessionId === sessionId) {
+          if (o.status !== 'CANCELLED' && o.status !== 'REJECTED' && o.status !== 'EXPIRED') {
+            return sum + (Number(o.qty) || 0);
+          }
+        }
+        return sum;
+      }, 0);
+    }
+
+    // ================================================================
+    // RENDER UI HALAMAN UTAMA (BOOKING)
+    // ================================================================
+    function renderAll() {
+      const s = getSettings();
+      const heroPrice = document.getElementById('heroPriceText');
+      const heroCap = document.getElementById('heroCapacityText');
+      if (heroPrice) heroPrice.textContent = formatRupiah(s.price);
+      if (heroCap) heroCap.textContent = `${s.capacity} penonton`;
+
+      applyContactPersonUI();
+      renderDateCards();
+      renderSessionCards();
+      renderSummary();
+      renderLastOrderBanner();
+      renderMyRecentOrders();
+
+      if (isAdminLoggedIn()) {
+        renderAdminStats();
+        renderAdminOrders();
+        renderAdminQuotaGrid();
+      }
+    }
+
+    function renderDateCards() {
+      const { capacity } = getSettings();
+      const totalPerDay = capacity * EVENT_SESSIONS.length;
+      const container = document.getElementById('dateCardsContainer');
+      if (!container) return;
+
+      container.innerHTML = EVENT_DATES.map(d => {
+        const occupied = EVENT_SESSIONS.reduce((sum, sess) => sum + getOccupiedSeats(d.id, sess.id), 0);
+        const remaining = Math.max(0, totalPerDay - occupied);
+        const isActive = d.id === selectedDateId;
+
+        return `
+          <button type="button" onclick="selectDate('${d.id}')"
+            class="relative text-left rounded-2xl border p-3.5 sm:p-4 transition-all ${
+              isActive
+                ? 'border-orangeBrand bg-[#fff6eb] dark:bg-orange-950/35 ring-1 ring-orangeBrand/30 shadow-sm'
+                : 'border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-950/50 hover:border-orangeBrand/50'
+            }">
+            <div class="flex items-center gap-1.5">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-orangeBrand">${escapeHtml(d.dayTag)}</p>
+              ${isActive ? '<span class="h-2 w-2 rounded-full bg-orangeBrand sm:absolute sm:right-3.5 sm:top-3.5 sm:h-2.5 sm:w-2.5"></span>' : ''}
+            </div>
+            <div class="mt-1 flex items-center justify-between gap-2 sm:block">
+              <p class="text-sm font-extrabold text-stone-900 dark:text-stone-100">${escapeHtml(d.label)}</p>
+              <p class="sm:mt-2 text-xs text-stone-500 dark:text-stone-400 shrink-0">
+                Sisa<span class="hidden sm:inline"> total</span>: <strong class="${remaining > 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600'}">${remaining}</strong> / ${totalPerDay}
+              </p>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // Merender kartu pilihan sesi untuk tanggal aktif beserta sisa kuota dan progress bar
+    function renderSessionCards() {
+      const { capacity } = getSettings();
+      const dObj = EVENT_DATES.find(d => d.id === selectedDateId) || EVENT_DATES[0];
+      const badgeEl = document.getElementById('selectedDateBadge');
+      if (badgeEl) {
+        const dayTitle = dObj.dayTag.charAt(0) + dObj.dayTag.slice(1).toLowerCase();
+        badgeEl.textContent = `${dayTitle} — ${dObj.label}`;
+      }
+
+      const container = document.getElementById('sessionCardsContainer');
+      if (!container) return;
+
+      container.innerHTML = EVENT_SESSIONS.map(sess => {
+        const occ = getOccupiedSeats(selectedDateId, sess.id);
+        const remaining = Math.max(0, capacity - occ);
+        const pct = Math.min(100, Math.round((occ / capacity) * 100));
+        const isActive = sess.id === selectedSessionId;
+        const isFull = remaining <= 0;
+
+        return `
+          <button type="button" onclick="selectSession('${sess.id}')"
+            class="text-left rounded-2xl border p-4 transition-all ${
+              isActive
+                ? 'border-orangeBrand bg-[#fff6eb] dark:bg-orange-950/35 ring-1 ring-orangeBrand/30 shadow-sm'
+                : 'border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-950/50 hover:border-orangeBrand/50'
+            }">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-sm font-extrabold text-stone-900 dark:text-stone-100">${escapeHtml(sess.name)}</p>
+                <p class="mt-0.5 text-xs font-semibold text-orangeBrand">${escapeHtml(sess.time)}</p>
+              </div>
+              <span class="shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                isFull
+                  ? 'bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300'
+                  : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/80 dark:text-emerald-300'
+              }">${isFull ? 'Penuh' : `Sisa ${remaining}`}</span>
+            </div>
+            <div class="mt-4 h-1.5 rounded-full bg-stone-200/90 dark:bg-stone-800 overflow-hidden">
+              <div class="h-full rounded-full ${isFull ? 'bg-red-500' : 'bg-orangeBrand'} transition-all" style="width:${pct}%"></div>
+            </div>
+            <div class="mt-1.5 flex items-center justify-between text-[11px] text-stone-500 dark:text-stone-400">
+              <span>Terisi: ${occ} / ${capacity}</span>
+              <span>${pct}%</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderSummary() {
+      const { price, capacity } = getSettings();
+      const dObj = EVENT_DATES.find(d => d.id === selectedDateId) || EVENT_DATES[0];
+      const sObj = EVENT_SESSIONS.find(s => s.id === selectedSessionId) || EVENT_SESSIONS[0];
+      const remaining = Math.max(0, capacity - getOccupiedSeats(selectedDateId, selectedSessionId));
+
+      document.getElementById('summaryDateText').textContent = dObj.label;
+      document.getElementById('summarySessionText').textContent = `${sObj.name} (${sObj.time})`;
+      const quotaEl = document.getElementById('summaryQuotaText');
+      quotaEl.textContent = remaining > 0 ? `${remaining} penonton` : 'Kuota Penuh';
+      quotaEl.className = 'font-bold ' + (remaining > 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600');
+
+      const qtyInput = document.getElementById('buyerQty');
+      const qty = Math.min(10, Math.max(1, parseInt(qtyInput.value, 10) || 1));
+      document.getElementById('totalPriceText').textContent = formatRupiah(qty * price);
+
+      const submitBtn = document.getElementById('submitOrderBtn');
+      // Pertahankan tombol tetap terkunci selama pesanan sedang diproses ke Google Sheets
+      if (isSubmittingOrder) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Memproses pesanan...';
+      } else if (remaining <= 0) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sesi Ini Sudah Penuh';
+      } else {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Pesan & Bayar QRIS';
+      }
+    }
+
+    function selectDate(dateId) {
+      selectedDateId = dateId;
+      renderDateCards();
+      renderSessionCards();
+      renderSummary();
+    }
+
+    function selectSession(sessionId) {
+      selectedSessionId = sessionId;
+      renderSessionCards();
+      renderSummary();
+    }
+
+    function adjustQty(delta) {
+      const input = document.getElementById('buyerQty');
+      const current = parseInt(input.value, 10) || 1;
+      const next = Math.min(10, Math.max(1, current + delta));
+      input.value = next;
+      renderSummary();
+    }
+
+    function onQtyInput() {
+      const input = document.getElementById('buyerQty');
+      let val = parseInt(input.value, 10);
+      if (isNaN(val)) {
+        document.getElementById('totalPriceText').textContent = formatRupiah(getSettings().price);
+        return;
+      }
+      if (val > 10) input.value = 10;
+      if (val < 1) input.value = 1;
+      renderSummary();
+    }
+
+    // Banner pesanan terakhir agar user tidak bingung saat popup QRIS tertutup
+    function getLatestMyOrder() {
+      const myCodes = getMyOrderCodes();
+      for (const code of myCodes) {
+        const found = orders.find(o => o.code === code);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    function renderLastOrderBanner() {
+      const banner = document.getElementById('lastOrderBanner');
+      if (!banner) return;
+      const latest = getLatestMyOrder();
+      if (!latest) {
+        banner.classList.add('hidden');
+        return;
+      }
+      banner.classList.remove('hidden');
+      document.getElementById('lastOrderCodeText').textContent = latest.code;
+      const badge = document.getElementById('lastOrderBadge');
+      if (latest.status === 'CONFIRMED') {
+        badge.textContent = 'LUNAS';
+        badge.className = 'ml-1.5 inline-block rounded-full px-2 py-0.5 text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300';
+      } else if (latest.status === 'CANCELLED' || latest.status === 'REJECTED') {
+        badge.textContent = 'DIBATALKAN';
+        badge.className = 'ml-1.5 inline-block rounded-full px-2 py-0.5 text-[10px] font-bold bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300';
+      } else {
+        badge.textContent = 'PENDING';
+        badge.className = 'ml-1.5 inline-block rounded-full px-2 py-0.5 text-[10px] font-bold bg-amber-200/80 text-amber-900 dark:bg-amber-900 dark:text-amber-200';
+      }
+    }
+
+    function reopenLastOrder() {
+      const latest = getLatestMyOrder();
+      if (!latest) return;
+      if (latest.status === 'CONFIRMED') {
+        navigateTo('lookup');
+        document.getElementById('lookupCode').value = latest.code;
+        renderLookupCard(latest);
+      } else {
+        openQrisModal(latest);
+      }
+    }
+
+    // ================================================================
+    // SUBMIT PESANAN BARU
+    // ================================================================
+    async function handleOrderSubmit(e) {
+      e.preventDefault();
+      // Cegah eksekusi ulang jika klik/tap cepat atau tombol Enter ditekan berulang
+      if (isSubmittingOrder) return;
+
+      const name = document.getElementById('buyerName').value.trim();
+      const contact = document.getElementById('buyerContact').value.trim();
+      const qty = Math.min(10, Math.max(1, parseInt(document.getElementById('buyerQty').value, 10) || 1));
+
+      if (name.length < 2) {
+        showToast('Mohon isi nama lengkap dengan benar.', 'warning');
+        return;
+      }
+      if (contact.length < 5) {
+        showToast('Mohon isi No. WhatsApp atau Email yang valid.', 'warning');
+        return;
+      }
+
+      const settings = getSettings();
+      const remaining = Math.max(0, settings.capacity - getOccupiedSeats(selectedDateId, selectedSessionId));
+      if (qty > remaining) {
+        showToast(`Maaf, sisa kuota sesi ini tinggal ${remaining} tiket.`, 'error');
+        return;
+      }
+
+      const btn = document.getElementById('submitOrderBtn');
+      isSubmittingOrder = true;
+      btn.disabled = true;
+      btn.textContent = 'Memproses pesanan...';
+
+      try {
+        const now = Date.now();
+        const total = qty * settings.price;
+        const code = generateOrderCode();
+        const qrisPayload = generateDynamicQris(settings.qrisStatic, total);
+
+        const newOrder = {
+          code,
+          name,
+          contact,
+          dateId: selectedDateId,
+          sessionId: selectedSessionId,
+          qty,
+          total,
+          status: 'PENDING',
+          createdAt: now,
+          expiresAt: now + 15 * 60 * 1000,
+          qrisPayload
+        };
+
+        orders.unshift(newOrder);
+        saveLocalOrders();
+        saveMyOrderCode(code);
+        renderAll(); // Aman: renderSummary() tetap menahan tombol selama isSubmittingOrder = true
+
+        // Kirim ke Google Sheets
+        const sheetRes = await postToSheet({ action: 'create', order: newOrder });
+        if (sheetRes && sheetRes.ok) {
+          setSyncIndicator(true, 'Terhubung ke Google Sheets');
+          showToast(`Pesanan ${code} tercatat di Google Sheets!`, 'success');
+        } else if (sheetRes && sheetRes.localOnly) {
+          showToast(`Pesanan ${code} tersimpan lokal.`, 'info');
+        } else {
+          showToast(`Pesanan ${code} dibuat, tetapi gagal sinkron ke Sheets. Simpan kode Anda.`, 'warning');
+        }
+
+        document.getElementById('orderForm').reset();
+        document.getElementById('buyerQty').value = 1;
+        if (document.activeElement && typeof document.activeElement.blur === 'function') {
+          document.activeElement.blur();
+        }
+        openQrisModal(newOrder);
+      } catch (err) {
+        console.error('Order submit error:', err);
+        showToast('Terjadi kesalahan saat membuat pesanan. Coba lagi.', 'error');
+      } finally {
+        isSubmittingOrder = false;
+        renderSummary();
+      }
+    }
+
+    // ================================================================
+    // MODAL QRIS & COUNTDOWN
+    // ================================================================
+    function openQrisModal(order) {
+      if (!order) return;
+      currentModalCode = order.code;
+
+      const dObj = EVENT_DATES.find(d => d.id === order.dateId) || { label: order.dateId };
+      const sObj = EVENT_SESSIONS.find(s => s.id === order.sessionId) || { name: order.sessionId, time: '' };
+      const isConfirmed = order.status === 'CONFIRMED';
+
+      document.getElementById('modalOrderCode').textContent = order.code;
+      document.getElementById('modalTotalAmount').textContent = formatRupiah(order.total);
+
+      const badge = document.getElementById('modalStatusBadge');
+      const title = document.getElementById('modalTitleText');
+      const hint = document.getElementById('modalQrHint');
+
+      if (isConfirmed) {
+        badge.textContent = 'E-TICKET AKTIF';
+        badge.className = 'inline-block rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 px-3 py-1 text-[10px] font-bold uppercase tracking-wider';
+        title.textContent = 'Pembayaran Terkonfirmasi';
+        hint.textContent = 'Tunjukkan QR E-Ticket ini saat registrasi di pintu masuk Teater Lamac.';
+      } else {
+        badge.textContent = 'MENUNGGU PEMBAYARAN QRIS';
+        badge.className = 'inline-block rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 px-3 py-1 text-[10px] font-bold uppercase tracking-wider';
+        title.textContent = 'Scan QRIS untuk Membayar';
+        hint.textContent = 'Scan menggunakan m-Banking atau e-Wallet. Setelah transfer, konfirmasi ke WhatsApp panitia lalu cek status tiket Anda.';
+      }
+
+      const waMsg = `Halo Panitia, saya ingin konfirmasi pembayaran tiket Yang Jadi Korban:\nKode Pesanan: ${order.code}\nNama: ${order.name}\nJadwal: ${dObj.label} (${sObj.name})\nJumlah: ${order.qty} tiket (${formatRupiah(order.total)})\n(Saya lampirkan bukti transfer)`;
+      document.getElementById('modalWaConfirmBtn').href = buildWaUrl(waMsg);
+
+      const qrPayload = isConfirmed ? order.code : (order.qrisPayload || generateDynamicQris(getSettings().qrisStatic, order.total));
+      drawSafeQr(document.getElementById('modalQrContainer'), qrPayload, 196);
+
+      if (countdownInterval) clearInterval(countdownInterval);
+      const updateTimer = () => {
+        const el = document.getElementById('modalCountdown');
+        if (!el) return;
+        if (isConfirmed) {
+          el.textContent = 'LUNAS';
+          return;
+        }
+        const diff = Math.max(0, (Number(order.expiresAt) || 0) - Date.now());
+        if (diff <= 0) {
+          el.textContent = '00:00';
+          return;
+        }
+        const mins = Math.floor(diff / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+        el.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      };
+      updateTimer();
+      countdownInterval = setInterval(updateTimer, 1000);
+
+      document.getElementById('qrisModal').classList.remove('hidden');
+    }
+
+    function closeQrisModal() {
+      document.getElementById('qrisModal').classList.add('hidden');
+      if (countdownInterval) {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+      }
+      if (currentModalCode) {
+        showToast(`Kode ${currentModalCode} tersimpan di banner atas & tab Cek Tiket.`, 'info');
+      }
+    }
+
+    function openCurrentModalInLookup() {
+      const code = currentModalCode;
+      document.getElementById('qrisModal').classList.add('hidden');
+      if (countdownInterval) {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+      }
+      navigateTo('lookup');
+      if (code) {
+        document.getElementById('lookupCode').value = code;
+        const found = orders.find(o => o.code === code);
+        if (found) renderLookupCard(found);
+      }
+    }
+
+    // ================================================================
+    // VIEW 2: CEK TIKET & REFRESH STATUS
+    // ================================================================
+    function renderMyRecentOrders() {
+      const wrap = document.getElementById('myRecentOrdersWrap');
+      const list = document.getElementById('myRecentOrdersList');
+      if (!wrap || !list) return;
+
+      const myCodes = getMyOrderCodes();
+      const myOrders = myCodes
+        .map(code => orders.find(o => o.code === code))
+        .filter(Boolean);
+
+      if (!myOrders.length) {
+        wrap.classList.add('hidden');
+        return;
+      }
+      wrap.classList.remove('hidden');
+      list.innerHTML = myOrders.map(o => {
+        const dObj = EVENT_DATES.find(d => d.id === o.dateId) || { label: o.dateId };
+        const sObj = EVENT_SESSIONS.find(s => s.id === o.sessionId) || { name: o.sessionId };
+        const isConfirmed = o.status === 'CONFIRMED';
+        return `
+          <button type="button" onclick="openRecentOrder('${escapeHtml(o.code)}')"
+            class="w-full flex items-center justify-between gap-2.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-950/60 hover:border-orangeBrand p-3.5 text-left transition">
+            <div class="min-w-0">
+              <p class="font-mono text-xs font-extrabold text-stone-900 dark:text-stone-100 break-words">${escapeHtml(o.code)} &middot; <span class="font-sans font-semibold">${escapeHtml(o.name)}</span></p>
+              <p class="mt-0.5 text-[11px] text-stone-500 leading-snug">${escapeHtml(dObj.label)} &middot; ${escapeHtml(sObj.name)} &middot; ${o.qty} tiket</p>
+            </div>
+            <span class="shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+              isConfirmed
+                ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
+                : o.status === 'CANCELLED' || o.status === 'REJECTED'
+                  ? 'bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300'
+                  : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+            }">${isConfirmed ? 'AKTIF' : escapeHtml(o.status)}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function openRecentOrder(code) {
+      const found = orders.find(o => o.code === code);
+      if (!found) return;
+      document.getElementById('lookupCode').value = code;
+      renderLookupCard(found);
+    }
+
+    function renderLookupCard(found, extraMatches = []) {
+      const box = document.getElementById('lookupResult');
+      if (!found) {
+        currentLookupCode = '';
+        box.innerHTML = '';
+        return;
+      }
+      currentLookupCode = found.code;
+
+      const dObj = EVENT_DATES.find(d => d.id === found.dateId) || { label: found.dateId };
+      const sObj = EVENT_SESSIONS.find(s => s.id === found.sessionId) || { name: found.sessionId, time: '' };
+      const isConfirmed = found.status === 'CONFIRMED';
+      const isCancelled = found.status === 'CANCELLED' || found.status === 'REJECTED';
+
+      const statusClass = isConfirmed
+        ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
+        : isCancelled
+          ? 'bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300'
+          : 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300';
+      const statusText = isConfirmed ? 'E-TICKET AKTIF' : isCancelled ? 'DIBATALKAN' : 'MENUNGGU KONFIRMASI';
+
+      const waUrl = buildWaUrl(`Halo Panitia, saya cek status pesanan tiket Yang Jadi Korban:\nKode: ${found.code}\nNama: ${found.name}\nStatus saat ini: ${found.status}`);
+
+      let switcherHtml = '';
+      if (extraMatches.length > 1) {
+        switcherHtml = `
+          <div class="flex flex-wrap items-center gap-1.5 pb-1">
+            <span class="text-[11px] font-semibold text-stone-500 mr-1">Ditemukan ${extraMatches.length} pesanan:</span>
+            ${extraMatches.map(m => `
+              <button type="button" onclick="openRecentOrder('${escapeHtml(m.code)}')"
+                class="rounded-lg border px-2.5 py-1 font-mono text-[11px] font-bold transition ${
+                  m.code === found.code
+                    ? 'border-orangeBrand bg-orangeBrand text-white'
+                    : 'border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 hover:border-orangeBrand'
+                }">${escapeHtml(m.code)}</button>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      box.innerHTML = `
+        ${switcherHtml}
+        <div class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-start sm:items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-[11px] text-stone-500">Kode Pesanan</p>
+              <div class="flex flex-wrap items-center gap-2">
+                <p class="font-mono text-base sm:text-lg font-extrabold break-all">${escapeHtml(found.code)}</p>
+                <button type="button" onclick="copyText('${escapeHtml(found.code)}', 'Kode pesanan disalin!')"
+                  class="rounded-md border border-stone-200 dark:border-stone-700 px-2.5 py-1 text-[10px] font-semibold hover:border-orangeBrand transition">
+                  Salin
+                </button>
+              </div>
+            </div>
+            <span class="shrink-0 rounded-full px-3 py-1 text-[11px] sm:text-xs font-bold ${statusClass}">${statusText}</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-xl bg-stone-50 dark:bg-stone-950 p-3.5 sm:p-4 text-xs">
+            <div><span class="text-stone-500">Nama</span><p class="font-bold mt-0.5 break-words">${escapeHtml(found.name)}</p></div>
+            <div><span class="text-stone-500">Jumlah</span><p class="font-bold mt-0.5">${found.qty} Tiket (${formatRupiah(found.total)})</p></div>
+            <div><span class="text-stone-500">Tanggal</span><p class="font-bold mt-0.5">${escapeHtml(dObj.label)}</p></div>
+            <div><span class="text-stone-500">Sesi</span><p class="font-bold mt-0.5">${escapeHtml(sObj.name)} ${escapeHtml(sObj.time)}</p></div>
+          </div>
+
+          <div class="text-center">
+            <div id="lookupQr" class="mx-auto inline-flex max-w-full min-h-[196px] min-w-[196px] items-center justify-center rounded-xl bg-white p-3 shadow-sm border border-stone-200"></div>
+            <p class="mt-2.5 text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
+              ${isConfirmed
+                ? 'Tunjukkan QR E-Ticket ini saat registrasi di pintu masuk Teater Lamac.'
+                : isCancelled
+                  ? 'Pesanan ini telah dibatalkan. Silakan hubungi panitia atau buat pesanan baru.'
+                  : 'Selesaikan pembayaran QRIS lalu tunggu konfirmasi panitia.'}
+            </p>
+            <div class="mt-3 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-2">
+              ${!isConfirmed && !isCancelled
+                ? `<button type="button" onclick="refreshLookupStatus()" class="w-full sm:w-auto inline-flex items-center justify-center rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 px-3.5 py-2.5 sm:py-2 text-xs font-semibold hover:border-orangeBrand transition">&#8635; Cek Ulang Status</button>`
+                : ''}
+              <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
+                class="w-full sm:w-auto inline-flex items-center justify-center rounded-xl border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/50 px-3.5 py-2.5 sm:py-2 text-xs font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 transition">
+                Hubungi Panitia WA
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const qrPayload = isConfirmed ? found.code : (found.qrisPayload || generateDynamicQris(getSettings().qrisStatic, found.total));
+      drawSafeQr(document.getElementById('lookupQr'), qrPayload, 180);
+    }
+
+    function renderLookupMatches(rawQuery) {
+      const q = String(rawQuery || '').trim();
+      const box = document.getElementById('lookupResult');
+      if (!q) {
+        currentLookupCode = '';
+        box.innerHTML = '';
+        return;
+      }
+
+      const qUpper = q.toUpperCase();
+      const qLower = q.toLowerCase();
+      const qDigits = q.replace(/\D/g, '');
+
+      const matches = orders.filter(o => {
+        if (o.code.toUpperCase() === qUpper) return true;
+        const contactStr = String(o.contact || '').trim().toLowerCase();
+        if (contactStr && contactStr === qLower) return true;
+        if (qDigits.length >= 8 && contactStr.replace(/\D/g, '') === qDigits) return true;
+        return false;
+      });
+
+      if (!matches.length) {
+        currentLookupCode = '';
+        box.innerHTML = `
+          <div class="rounded-2xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 p-5 text-xs sm:text-sm font-semibold text-red-700 dark:text-red-300">
+            Pesanan dengan kata kunci <span class="font-mono">${escapeHtml(q)}</span> tidak ditemukan.
+          </div>
+        `;
+        return;
+      }
+
+      renderLookupCard(matches[0], matches);
+    }
+
+    async function handleLookup(e) {
+      e.preventDefault();
+      await syncFromSheet(false);
+      const rawQuery = document.getElementById('lookupCode').value.trim();
+      renderLookupMatches(rawQuery);
+    }
+
+    async function refreshLookupStatus() {
+      const btn = document.getElementById('lookupRefreshBtn');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Memuat...';
+      }
+      try {
+        await syncFromSheet(true);
+        const rawQuery = (document.getElementById('lookupCode')?.value || '').trim();
+        if (currentLookupCode) {
+          const updated = orders.find(o => o.code.toUpperCase() === currentLookupCode.toUpperCase());
+          if (updated) {
+            renderLookupCard(updated);
+          } else {
+            const safeCode = escapeHtml(currentLookupCode);
+            currentLookupCode = '';
+            document.getElementById('lookupResult').innerHTML = `
+              <div class="rounded-2xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 p-5 text-sm font-semibold text-red-700 dark:text-red-300">
+                Pesanan <span class="font-mono">${safeCode}</span> sudah tidak ditemukan di data terbaru.
+              </div>
+            `;
+          }
+        } else if (rawQuery) {
+          renderLookupMatches(rawQuery);
+        }
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = '↻ Refresh Status';
+        }
+      }
+    }
+
+    // ================================================================
+    // VIEW 3: PORTAL ADMIN & AUTENTIKASI
+    // ================================================================
+    function isAdminLoggedIn() {
+      return safeGetStorage(sessionStorage, SESSION_ADMIN_KEY, '0') === '1';
+    }
+
+    function updateAdminVisibility() {
+      const logged = isAdminLoggedIn();
+      document.getElementById('adminLoginCard').classList.toggle('hidden', logged);
+      document.getElementById('adminDashboard').classList.toggle('hidden', !logged);
+      if (logged) {
+        populateAdminSettingsForm();
+        renderAdminStats();
+        renderAdminOrders();
+        renderAdminQuotaGrid();
+      }
+    }
+
+    function toggleAdminPwVisibility() {
+      const input = document.getElementById('adminPasswordInput');
+      const eye = document.getElementById('adminPwEye');
+      if (input.type === 'password') {
+        input.type = 'text';
+        eye.textContent = '🙈';
+      } else {
+        input.type = 'password';
+        eye.textContent = '👁';
+      }
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const inputVal = document.getElementById('adminPasswordInput').value;
+      const errEl = document.getElementById('adminLoginError');
+      if (inputVal === getSettings().adminPassword) {
+        safeSetStorage(sessionStorage, SESSION_ADMIN_KEY, '1');
+        errEl.classList.add('hidden');
+        document.getElementById('adminPasswordInput').value = '';
+        updateAdminVisibility();
+        syncFromSheet(false);
+        showToast('Berhasil masuk ke Portal Admin.', 'success');
+      } else {
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function logoutAdmin() {
+      safeSetStorage(sessionStorage, SESSION_ADMIN_KEY, '0');
+      updateAdminVisibility();
+      showToast('Portal Admin dikunci.', 'info');
+    }
+
+    function renderAdminStats() {
+      const totalOrders = orders.length;
+      const pendingOrders = orders.filter(o => o.status === 'PENDING').length;
+      const confirmed = orders.filter(o => o.status === 'CONFIRMED');
+      const confirmedTickets = confirmed.reduce((s, o) => s + (Number(o.qty) || 0), 0);
+      const revenue = confirmed.reduce((s, o) => s + (Number(o.total) || 0), 0);
+
+      document.getElementById('statTotalOrders').textContent = totalOrders;
+      document.getElementById('statPendingOrders').textContent = pendingOrders;
+      document.getElementById('statConfirmedTickets').textContent = confirmedTickets;
+      document.getElementById('statRevenue').textContent = formatRupiah(revenue);
+    }
+
+    function renderAdminQuotaGrid() {
+      const { capacity } = getSettings();
+      const grid = document.getElementById('adminQuotaGrid');
+      if (!grid) return;
+      grid.innerHTML = EVENT_DATES.map(d => `
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-950/60 p-3.5 space-y-2.5">
+          <p class="text-xs font-extrabold text-orangeBrand">${escapeHtml(d.dayTag)} &mdash; ${escapeHtml(d.label)}</p>
+          ${EVENT_SESSIONS.map(sess => {
+            const occ = getOccupiedSeats(d.id, sess.id);
+            const pct = Math.min(100, Math.round((occ / capacity) * 100));
+            return `
+              <div>
+                <div class="flex justify-between text-[11px] mb-1">
+                  <span class="font-semibold">${escapeHtml(sess.name)}</span>
+                  <span class="font-mono font-bold">${occ} / ${capacity}</span>
+                </div>
+                <div class="h-1.5 rounded-full bg-stone-200 dark:bg-stone-800 overflow-hidden">
+                  <div class="h-full rounded-full bg-orangeBrand" style="width:${pct}%"></div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `).join('');
+    }
+
+    function renderAdminOrders() {
+      const tbody = document.getElementById('adminOrdersTableBody');
+      const emptyEl = document.getElementById('adminEmptyText');
+      if (!tbody) return;
+
+      const q = (document.getElementById('adminSearchInput')?.value || '').trim().toLowerCase();
+      const statusFilter = document.getElementById('adminStatusFilter')?.value || 'ALL';
+
+      const filtered = orders.filter(o => {
+        if (statusFilter !== 'ALL' && o.status !== statusFilter) return false;
+        if (!q) return true;
+        return (
+          o.code.toLowerCase().includes(q) ||
+          o.name.toLowerCase().includes(q) ||
+          o.contact.toLowerCase().includes(q)
+        );
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+      emptyEl.classList.add('hidden');
+
+      tbody.innerHTML = filtered.map(o => {
+        const dObj = EVENT_DATES.find(d => d.id === o.dateId) || { label: o.dateId };
+        const sObj = EVENT_SESSIONS.find(s => s.id === o.sessionId) || { name: o.sessionId };
+        const badgeCls = o.status === 'CONFIRMED'
+          ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
+          : o.status === 'CANCELLED' || o.status === 'REJECTED'
+            ? 'bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300'
+            : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300';
+
+        return `
+          <tr class="hover:bg-stone-50/70 dark:hover:bg-stone-800/40 transition">
+            <td class="py-3 pr-3 font-mono font-bold whitespace-nowrap">${escapeHtml(o.code)}</td>
+            <td class="py-3 pr-3">
+              <div class="font-bold text-stone-900 dark:text-stone-100">${escapeHtml(o.name)}</div>
+              <div class="text-[11px] text-stone-500">${escapeHtml(o.contact)}</div>
+            </td>
+            <td class="py-3 pr-3 whitespace-nowrap">
+              <div class="font-semibold">${escapeHtml(dObj.label)}</div>
+              <div class="text-[11px] text-stone-500">${escapeHtml(sObj.name)}</div>
+            </td>
+            <td class="py-3 pr-3 whitespace-nowrap">
+              <div class="font-bold">${o.qty} tiket</div>
+              <div class="text-[11px] text-orangeBrand font-semibold">${formatRupiah(o.total)}</div>
+            </td>
+            <td class="py-3 pr-3 whitespace-nowrap">
+              <span class="rounded-full px-2.5 py-0.5 text-[10px] font-bold ${badgeCls}">${escapeHtml(o.status)}</span>
+            </td>
+            <td class="py-3 text-right whitespace-nowrap space-x-1">
+              ${o.status !== 'CONFIRMED'
+                ? `<button type="button" onclick="updateOrderStatus('${escapeHtml(o.code)}', 'CONFIRMED')" class="rounded-lg bg-emerald-600 hover:bg-emerald-700 px-2.5 py-1 text-[11px] font-bold text-white transition">Konfirmasi</button>`
+                : `<button type="button" onclick="updateOrderStatus('${escapeHtml(o.code)}', 'PENDING')" class="rounded-lg border border-amber-300 px-2.5 py-1 text-[11px] font-semibold text-amber-700 dark:text-amber-300 hover:bg-amber-50 transition">Pending</button>`}
+              ${o.status !== 'CANCELLED'
+                ? `<button type="button" onclick="updateOrderStatus('${escapeHtml(o.code)}', 'CANCELLED')" class="rounded-lg border border-stone-300 dark:border-stone-700 px-2 py-1 text-[11px] font-semibold hover:border-red-400 transition">Batal</button>`
+                : ''}
+              <button type="button" onclick="confirmDeleteOrder('${escapeHtml(o.code)}')" class="rounded-lg border border-red-200 dark:border-red-900 px-2 py-1 text-[11px] font-semibold text-red-600 dark:text-red-400 hover:bg-red-50 transition">Hapus</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function updateOrderStatus(code, status) {
+      const idx = orders.findIndex(o => o.code === code);
+      if (idx === -1) return;
+      orders[idx].status = status;
+      saveLocalOrders();
+      renderAll();
+
+      const res = await postToSheet({ action: 'updateStatus', code, status });
+      if (res && res.ok) {
+        showToast(`Status ${code} diubah menjadi ${status} (Google Sheets diperbarui).`, 'success');
+      } else if (res && res.localOnly) {
+        showToast(`Status ${code} diubah menjadi ${status} (lokal).`, 'info');
+      } else {
+        showToast(`Status ${code} diperbarui lokal, gagal sinkron ke Sheets.`, 'warning');
+      }
+    }
+
+    function confirmDeleteOrder(code) {
+      openConfirmModal(
+        'Hapus Pesanan',
+        `Yakin ingin menghapus pesanan ${code} secara permanen dari Google Sheets dan cache lokal?`,
+        async () => {
+          orders = orders.filter(o => o.code !== code);
+          saveLocalOrders();
+          renderAll();
+          const res = await postToSheet({ action: 'delete', code });
+          if (res && res.ok) {
+            showToast(`Pesanan ${code} berhasil dihapus dari Google Sheets.`, 'success');
+          } else {
+            showToast(`Pesanan ${code} dihapus lokal.`, 'warning');
+          }
+        }
+      );
+    }
+
+    function handleAdminVerify(e) {
+      e.preventDefault();
+      const code = document.getElementById('adminVerifyInput').value.trim().toUpperCase();
+      const out = document.getElementById('adminVerifyResult');
+      const found = orders.find(o => o.code === code);
+
+      if (!found) {
+        out.innerHTML = `<div class="rounded-xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 p-3 text-xs font-bold text-red-700 dark:text-red-300">❌ Kode <span class="font-mono">${escapeHtml(code)}</span> tidak ditemukan!</div>`;
+        return;
+      }
+
+      const dObj = EVENT_DATES.find(d => d.id === found.dateId) || { label: found.dateId };
+      const sObj = EVENT_SESSIONS.find(s => s.id === found.sessionId) || { name: found.sessionId };
+      if (found.status === 'CONFIRMED') {
+        out.innerHTML = `<div class="rounded-xl border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/40 p-3 text-xs text-emerald-800 dark:text-emerald-200"><strong>✅ TIKET VALID &amp; LUNAS</strong> &mdash; <span class="font-mono font-bold">${escapeHtml(found.code)}</span> | ${escapeHtml(found.name)} | <strong>${found.qty} orang</strong> | ${escapeHtml(dObj.label)} (${escapeHtml(sObj.name)})</div>`;
+      } else {
+        out.innerHTML = `<div class="rounded-xl border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950/40 p-3 text-xs text-amber-800 dark:text-amber-200"><strong>⚠️ BELUM LUNAS (${escapeHtml(found.status)})</strong> &mdash; <span class="font-mono font-bold">${escapeHtml(found.code)}</span> | ${escapeHtml(found.name)} | ${found.qty} orang (${formatRupiah(found.total)})</div>`;
+      }
+    }
+
+    function exportOrdersCsv() {
+      if (!orders.length) {
+        showToast('Belum ada data pesanan untuk diekspor.', 'warning');
+        return;
+      }
+      const headers = ['code', 'name', 'contact', 'dateId', 'sessionId', 'qty', 'total', 'status', 'createdAt'];
+      const csvRows = [headers.join(',')];
+      for (const o of orders) {
+        csvRows.push(headers.map(h => `"${String(o[h] == null ? '' : o[h]).replace(/"/g, '""')}"`).join(','));
+      }
+      const blob = new Blob([csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `tiket-yjk-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('File CSV berhasil diunduh.', 'success');
+    }
+
+    function populateAdminSettingsForm() {
+      const s = getSettings();
+      document.getElementById('cfgSheetUrl').value = s.sheetUrl;
+      document.getElementById('cfgPrice').value = s.price;
+      document.getElementById('cfgCapacity').value = s.capacity;
+      document.getElementById('cfgCpName').value = s.cpName;
+      document.getElementById('cfgCpPhone').value = s.cpPhone;
+      document.getElementById('cfgQrisStatic').value = s.qrisStatic;
+      document.getElementById('cfgAdminPw').value = '';
+    }
+
+    function saveAdminSettings(e) {
+      e.preventDefault();
+      const current = getSettings();
+      const newPw = document.getElementById('cfgAdminPw').value.trim();
+      const next = {
+        sheetUrl: document.getElementById('cfgSheetUrl').value.trim(),
+        price: Math.max(1000, Number(document.getElementById('cfgPrice').value) || DEFAULT_PRICE),
+        capacity: Math.max(10, Number(document.getElementById('cfgCapacity').value) || DEFAULT_CAPACITY),
+        cpName: document.getElementById('cfgCpName').value.trim() || DEFAULT_CP_NAME,
+        cpPhone: document.getElementById('cfgCpPhone').value.trim() || DEFAULT_CP_PHONE,
+        qrisStatic: document.getElementById('cfgQrisStatic').value.trim() || DEFAULT_QRIS_STATIC,
+        adminPassword: newPw || current.adminPassword
+      };
+      safeSetStorage(localStorage, STORAGE_SETTINGS_KEY, JSON.stringify(next));
+      document.getElementById('cfgAdminPw').value = '';
+      renderAll();
+      syncFromSheet(false);
+      showToast(newPw ? 'Pengaturan & password admin berhasil disimpan!' : 'Pengaturan berhasil disimpan!', 'success');
+    }
+
+    function resetDefaultSettings() {
+      openConfirmModal(
+        'Reset Pengaturan',
+        'Kembalikan semua pengaturan ke default bawaan aplikasi (termasuk URL Google Sheets dan password default)?',
+        () => {
+          try { localStorage.removeItem(STORAGE_SETTINGS_KEY); } catch (err) {}
+          populateAdminSettingsForm();
+          renderAll();
+          syncFromSheet(false);
+          showToast('Pengaturan dikembalikan ke default.', 'info');
+        }
+      );
+    }
+
+    // ================================================================
+    // NAVIGASI & TEMA DARK/LIGHT
+    // ================================================================
+    function navigateTo(view) {
+      const views = {
+        booking: document.getElementById('viewBooking'),
+        lookup: document.getElementById('viewLookup'),
+        admin: document.getElementById('viewAdmin')
+      };
+      Object.values(views).forEach(el => el.classList.add('hidden'));
+      if (views[view]) views[view].classList.remove('hidden');
+
+      const navBooking = document.getElementById('navBookingBtn');
+      const navLookup = document.getElementById('navLookupBtn');
+      const activeCls = 'rounded-lg px-2.5 sm:px-3.5 py-2 sm:py-1.5 text-xs font-semibold text-center transition-all whitespace-nowrap bg-orangeBrand text-white shadow-sm';
+      const idleCls = 'rounded-lg px-2.5 sm:px-3.5 py-2 sm:py-1.5 text-xs font-semibold text-center transition-all whitespace-nowrap text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white';
+
+      navBooking.className = view === 'booking' ? activeCls : idleCls;
+      navLookup.className = view === 'lookup' ? activeCls : idleCls;
+
+      if (view === 'admin') {
+        if (window.location.hash !== '#admin') {
+          history.replaceState(null, '', '#admin');
+        }
+        updateAdminVisibility();
+      } else if (window.location.hash === '#admin') {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+
+      if (view === 'lookup') {
+        renderMyRecentOrders();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function applyTheme(mode) {
+      const isDark = mode === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      const icon = document.getElementById('themeIcon');
+      if (icon) icon.textContent = isDark ? '☀️' : '🌙';
+    }
+
+    function toggleTheme() {
+      const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+      safeSetStorage(localStorage, STORAGE_THEME_KEY, next);
+      applyTheme(next);
+    }
+
+    // ================================================================
+    // INISIALISASI APLIKASI
+    // ================================================================
+    function init() {
+      const savedTheme = safeGetStorage(localStorage, STORAGE_THEME_KEY, 'light');
+      applyTheme(savedTheme);
+      loadLocalOrders();
+      renderAll();
+
+      if (window.location.hash === '#admin') {
+        navigateTo('admin');
+      } else {
+        navigateTo('booking');
+      }
+
+      window.addEventListener('hashchange', () => {
+        if (window.location.hash === '#admin') navigateTo('admin');
+      });
+
+      // Sinkron otomatis dari Google Sheets saat halaman pertama dibuka
+      syncFromSheet(false);
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
